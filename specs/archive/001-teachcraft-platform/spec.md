@@ -15,7 +15,6 @@
 - **Q1**: After a contributor submits a template, what is the publication behavior? → **A**: Templates are immediately public once technical validation passes.
 - **Q2**: Can one registered user act as both a teacher and a contributor? → **A**: Remove the contributor role; teachers can upload templates, and the system supports teachers and administrators only.
 - **Q3**: For each worksheet generation, what should the system persist? → **A**: Only the generated content mapping and metadata; files are regenerated on demand.
-- **Q4**: What should the hobby/pro plan quotas limit? → **A**: No plan-based quotas will be defined in this phase; usage limits, if any, will be applied uniformly.
 - **Q5**: What are template versions? → **A**: Pre-filled example worksheets created by the uploader for a template.
 
 ## User Scenarios & Testing *(mandatory)*
@@ -83,7 +82,7 @@ A teacher wants to share a reusable worksheet design with the community. The tea
 
 - **FR-001**: The system MUST allow users to register and log in using email and password or an OAuth provider.
 - **FR-002**: The system MUST support password reset for email-registered users.
-- **FR-003**: The system MUST distinguish user roles (teacher, administrator) and enforce role-appropriate permissions.
+- **FR-003**: The system MUST distinguish teachers and administrators using an `is_admin` boolean flag and enforce role-appropriate permissions.
 - **FR-004**: The system MUST allow teachers to create, read, update, and delete course profiles containing education level, proficiency level, student age range, and student count.
 - **FR-005**: The system MUST provide a searchable and filterable template library.
 - **FR-006**: The system MUST allow teachers to preview template details, including metadata, placeholders, and available pre-filled example versions.
@@ -96,11 +95,10 @@ A teacher wants to share a reusable worksheet design with the community. The tea
 - **FR-015**: The system MUST inject validated generated content into template placeholders to produce a completed worksheet.
 - **FR-016**: The system MUST convert generated worksheets into print-ready PDF documents for download.
 - **FR-017**: The system MUST save the generated content mapping and metadata of worksheets to a teacher's workspace for future access and regeneration.
-- **FR-018**: The system MUST enforce usage quotas for AI worksheet generations and PDF downloads, tracked separately.
 
 ### Key Entities *(include if feature involves data)*
 
-- **User**: A registered person who may act as a teacher or administrator. Teachers can create courses, generate worksheets, and upload templates. Key attributes include identity, role, and educational preferences.
+- **User**: A registered person who may act as a teacher or administrator. Teachers can create courses, generate worksheets, and upload templates. Key attributes include identity, `is_admin`, role, and educational preferences.
 - **Course**: A teaching context defined by a teacher, including proficiency level, education level, student age range, and student count. A user may have many courses.
 - **Template**: A reusable worksheet design uploaded by a teacher, including metadata, placeholders, and file assets. Templates may have categories and tags.
 - **Template Version**: A pre-filled example worksheet created by the uploader for a template, allowing teachers to start from existing content instead of generating from scratch.

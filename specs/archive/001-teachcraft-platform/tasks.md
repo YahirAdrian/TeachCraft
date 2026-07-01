@@ -34,14 +34,14 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T006 Create `users` migration and `User` model in `backend/database/migrations/..._create_users_table.php` and `backend/app/Models/User.php`
+- [ ] T006 Create `users` migration (including `is_admin` boolean) and `User` model in `backend/database/migrations/..._create_users_table.php` and `backend/app/Models/User.php`
 - [ ] T007 Configure Sanctum/Passport token guard and Laravel Socialite in `backend/config/sanctum.php` and `backend/config/services.php`
 - [ ] T008 Implement `AuthController` for email login, registration, password reset, and OAuth callback in `backend/app/Http/Controllers/Api/V1/AuthController.php`
 - [ ] T009 Create `courses` migration and `Course` model in `backend/database/migrations/..._create_courses_table.php` and `backend/app/Models/Course.php`
 - [ ] T010 Implement `CourseService` and `CoursesController` in `backend/app/Services/CourseService.php` and `backend/app/Http/Controllers/Api/V1/CoursesController.php`
 - [ ] T011 Create `templates`, `categories`, `tags`, and `bookmarks` migrations and models in `backend/database/migrations/` and `backend/app/Models/`
 - [ ] T012 Define API versioning, route groups, and base middleware in `backend/routes/api.php`
-- [ ] T013 Implement Laravel Policies and Gates for ownership and admin checks in `backend/app/Policies/`
+- [ ] T013 Implement Laravel Policies and Gates for ownership and admin checks (admin actions gated by `is_admin = true`) in `backend/app/Policies/`
 - [ ] T014 Configure object storage disks and file upload validation rules in `backend/config/filesystems.php` and `backend/app/Http/Requests/`
 - [ ] T015 Implement core `TemplateEngine` placeholder parser for PPTX in `backend/app/Services/Template/TemplateEngine.php`
 
@@ -120,7 +120,6 @@
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T044 [P] Implement usage quota enforcement for generations and downloads in `backend/app/Services/Billing/QuotaService.php`
 - [ ] T045 [P] Add rate limiting to authentication, generation, and public endpoints in `backend/app/Providers/RouteServiceProvider.php`
 - [ ] T046 [P] Add security headers and HTTPS enforcement middleware in `backend/app/Http/Middleware/SecurityHeaders.php`
 - [ ] T047 [P] Implement caching for template lists, categories, and popular templates in `backend/app/Services/Template/TemplateCacheService.php`

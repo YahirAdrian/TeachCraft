@@ -44,7 +44,7 @@ Gates are determined by `.specify/memory/constitution.md` (the TeachCraft Consti
 | IV. Security and Privacy by Default | PASS | Auth via Sanctum/Passport, input validation via Form Requests, file uploads validated and stored outside web root, secrets in environment variables. |
 | V. Observable, Tested, Maintainable Code | PASS | PHPUnit/Pest backend tests, Jest/Vitest frontend tests, structured logging, error tracking, and health endpoints planned. |
 | Approved Technology Stack | PASS | Laravel, PHP, MySQL, React, TypeScript, Tailwind, Redis, S3-compatible storage — no new runtime languages or databases introduced. |
-| Framework and Library Usage Rules | PASS | Eloquent ORM, migrations, Form Requests, Policies/Gates, Sanctum/Passport; AI provider wrapped behind service abstraction. |
+| Framework and Library Usage Rules | PASS | Eloquent ORM, migrations, Form Requests, Policies/Gates, Sanctum/Passport; admin actions gated by `is_admin = true`; AI provider wrapped behind service abstraction. |
 | Architecture Standards | PASS | `/backend` and `/frontend` separation, API versioned under `/api/v1/`, domain services hold business logic. |
 | File Upload Security | PASS | PPTX and image formats validated by MIME/extension, stored outside web root, served via authenticated URLs. |
 | AI Data Handling Rules | PASS | API keys in environment variables, prompts/responses logged without PII, generated content validated before worksheet creation. |

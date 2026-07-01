@@ -229,15 +229,6 @@ curl -X POST http://localhost:8000/api/v1/templates/1/bookmark \
 
 ---
 
-## 8. Validate Usage Quotas
-
-1. Generate worksheets until the configured usage quota is reached.
-2. Attempt one more generation.
-
-**Expected outcome**: 422 Unprocessable Entity with a quota-exceeded message.
-
----
-
 ## Notes
 
 - All long-running operations (generation, PDF export) return job identifiers and should be validated via polling or WebSocket/SSE updates if implemented.

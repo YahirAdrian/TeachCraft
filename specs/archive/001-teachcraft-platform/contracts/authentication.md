@@ -23,7 +23,8 @@ Register a new user with email and password.
     "id": 1,
     "name": "Jane Doe",
     "email": "jane@example.com",
-    "role": "teacher"
+    "role": "teacher",
+    "is_admin": false
   },
   "token": "string"
 }
@@ -54,7 +55,7 @@ Authenticate an existing user.
 **Response 200 OK**:
 ```json
 {
-  "user": { "id": 1, "name": "Jane Doe", "email": "jane@example.com", "role": "teacher" },
+  "user": { "id": 1, "name": "Jane Doe", "email": "jane@example.com", "role": "teacher", "is_admin": false },
   "token": "string"
 }
 ```
@@ -128,7 +129,7 @@ Handle OAuth provider callback.
 **Response 200 OK**:
 ```json
 {
-  "user": { "id": 1, "name": "Jane Doe", "email": "jane@example.com", "role": "teacher" },
+  "user": { "id": 1, "name": "Jane Doe", "email": "jane@example.com", "role": "teacher", "is_admin": false },
   "token": "string"
 }
 ```

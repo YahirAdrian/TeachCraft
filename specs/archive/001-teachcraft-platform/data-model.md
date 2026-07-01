@@ -11,7 +11,7 @@ This document describes the data entities, attributes, relationships, validation
 
 | Entity | Description |
 |--------|-------------|
-| `User` | Registered person with role (teacher or admin) and profile. Teachers may create courses, generate worksheets, and upload templates. |
+| `User` | Registered person with role (teacher or admin), `is_admin` flag, and profile. Teachers may create courses, generate worksheets, and upload templates. |
 | `Course` | Teaching context owned by a teacher (proficiency level, education level, age range, student count). |
 | `Template` | Reusable worksheet design uploaded by a teacher, including metadata, file paths, and placeholder definitions. |
 | `TemplateVersion` | Pre-filled example content created by the uploader for a template. |
@@ -36,6 +36,7 @@ Represents a registered platform user.
 | `password` | varchar | Nullable | Required for email-based users; null for OAuth-only users. |
 | `picture` | varchar | Nullable | Profile picture URL. |
 | `role` | enum | `"teacher"`, `"administrator"` | Teachers can upload templates and generate worksheets. |
+| `is_admin` | boolean | Default `false` | Source of truth for admin authorization per constitution. |
 | `edu_preferences` | json | Nullable | General educational preferences for faster worksheet setup. |
 | `oauth_provider` | varchar | Nullable | e.g., `google`, for OAuth users. |
 | `oauth_id` | varchar | Nullable, unique per provider | External identity provider user id. |
@@ -44,6 +45,7 @@ Represents a registered platform user.
 **Validation rules**:
 - `email` must be a valid email and unique.
 - `role` defaults to `"teacher"`.
+- `is_admin` defaults to `false`; admin actions are gated by `is_admin = true`.
 - Password, when present, must meet minimum strength policy.
 
 **Relationships**:
