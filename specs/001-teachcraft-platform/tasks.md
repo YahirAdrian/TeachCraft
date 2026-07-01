@@ -39,7 +39,7 @@
 - [ ] T008 Implement `AuthController` for email login, registration, password reset, and OAuth callback in `backend/app/Http/Controllers/Api/V1/AuthController.php`
 - [ ] T009 Create `courses` migration and `Course` model in `backend/database/migrations/..._create_courses_table.php` and `backend/app/Models/Course.php`
 - [ ] T010 Implement `CourseService` and `CoursesController` in `backend/app/Services/CourseService.php` and `backend/app/Http/Controllers/Api/V1/CoursesController.php`
-- [ ] T011 Create `templates`, `categories`, `tags`, `likes`, `comments`, and `bookmarks` migrations and models in `backend/database/migrations/` and `backend/app/Models/`
+- [ ] T011 Create `templates`, `categories`, `tags`, and `bookmarks` migrations and models in `backend/database/migrations/` and `backend/app/Models/`
 - [ ] T012 Define API versioning, route groups, and base middleware in `backend/routes/api.php`
 - [ ] T013 Implement Laravel Policies and Gates for ownership and admin checks in `backend/app/Policies/`
 - [ ] T014 Configure object storage disks and file upload validation rules in `backend/config/filesystems.php` and `backend/app/Http/Requests/`
@@ -61,13 +61,14 @@
 - [ ] T017 [P] [US1] Implement OpenAI service abstraction in `backend/app/Services/Ai/OpenAiService.php`
 - [ ] T018 [P] [US1] Implement prompt builder service in `backend/app/Services/Ai/PromptBuilder.php`
 - [ ] T019 [US1] Implement AI output validation service in `backend/app/Services/Ai/ContentValidator.php`
-- [ ] T020 [US1] Implement placeholder injection in completed PPTX in `backend/app/Services/Template/PlaceholderInjector.php`
-- [ ] T021 [P] [US1] Implement `GenerateWorksheetJob` in `backend/app/Jobs/GenerateWorksheetJob.php`
-- [ ] T022 [US1] Implement `GenerationsController` for generation requests and job status polling in `backend/app/Http/Controllers/Api/V1/GenerationsController.php`
-- [ ] T023 [US1] Implement PDF conversion job using a PHP PPTX-to-PDF library in `backend/app/Jobs/ConvertWorksheetToPdfJob.php`
-- [ ] T024 [US1] Implement signed download URL endpoint in `backend/app/Http/Controllers/Api/V1/GenerationsController.php`
-- [ ] T025 [P] [US1] Frontend: build worksheet generation form and course selector in `frontend/src/pages/GenerateWorksheet.tsx`
-- [ ] T026 [US1] Frontend: implement generation job status polling and PDF download in `frontend/src/hooks/useGenerationJob.ts`
+- [ ] T020 [P] [US1] Implement AI output sanitization service for rendered content in `backend/app/Services/Ai/OutputSanitizer.php`
+- [ ] T021 [US1] Implement placeholder injection in completed PPTX in `backend/app/Services/Template/PlaceholderInjector.php`
+- [ ] T022 [P] [US1] Implement `GenerateWorksheetJob` in `backend/app/Jobs/GenerateWorksheetJob.php`
+- [ ] T023 [US1] Implement `GenerationsController` for generation requests and job status polling in `backend/app/Http/Controllers/Api/V1/GenerationsController.php`
+- [ ] T024 [US1] Implement PDF conversion job using a PHP PPTX-to-PDF library in `backend/app/Jobs/ConvertWorksheetToPdfJob.php`
+- [ ] T025 [US1] Implement signed download URL endpoint in `backend/app/Http/Controllers/Api/V1/GenerationsController.php`
+- [ ] T026 [P] [US1] Frontend: build worksheet generation form and course selector in `frontend/src/pages/GenerateWorksheet.tsx`
+- [ ] T027 [US1] Frontend: implement generation job status polling and PDF download in `frontend/src/hooks/useGenerationJob.ts`
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -81,15 +82,13 @@
 
 ### Implementation for User Story 2
 
-- [ ] T027 [US2] Implement template search, filter, and pagination service in `backend/app/Services/Template/TemplateSearchService.php`
-- [ ] T028 [US2] Implement template listing endpoint in `backend/app/Http/Controllers/Api/V1/TemplatesController.php`
-- [ ] T029 [US2] Implement template detail endpoint including versions in `backend/app/Http/Controllers/Api/V1/TemplatesController.php`
-- [ ] T030 [US2] Implement bookmark toggle and list endpoints in `backend/app/Http/Controllers/Api/V1/BookmarksController.php`
-- [ ] T031 [US2] Implement like toggle endpoint in `backend/app/Http/Controllers/Api/V1/LikesController.php`
-- [ ] T032 [US2] Implement comment list and create endpoints in `backend/app/Http/Controllers/Api/V1/CommentsController.php`
-- [ ] T033 [P] [US2] Frontend: build template library page with search and filters in `frontend/src/pages/TemplateLibrary.tsx`
-- [ ] T034 [US2] Frontend: build template detail page in `frontend/src/pages/TemplateDetail.tsx`
-- [ ] T035 [US2] Frontend: build bookmarks page in `frontend/src/pages/Bookmarks.tsx`
+- [ ] T028 [US2] Implement template search, filter, and pagination service in `backend/app/Services/Template/TemplateSearchService.php`
+- [ ] T029 [US2] Implement template listing endpoint in `backend/app/Http/Controllers/Api/V1/TemplatesController.php`
+- [ ] T030 [US2] Implement template detail endpoint including versions in `backend/app/Http/Controllers/Api/V1/TemplatesController.php`
+- [ ] T031 [US2] Implement bookmark toggle and list endpoints in `backend/app/Http/Controllers/Api/V1/BookmarksController.php`
+- [ ] T032 [P] [US2] Frontend: build template library page with search and filters in `frontend/src/pages/TemplateLibrary.tsx`
+- [ ] T033 [US2] Frontend: build template detail page in `frontend/src/pages/TemplateDetail.tsx`
+- [ ] T034 [US2] Frontend: build bookmarks page in `frontend/src/pages/Bookmarks.tsx`
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -103,8 +102,9 @@
 
 ### Implementation for User Story 3
 
-- [ ] T036 [US3] Create `template_versions` migration and `TemplateVersion` model in `backend/database/migrations/..._create_template_versions_table.php` and `backend/app/Models/TemplateVersion.php`
-- [ ] T037 [US3] Implement PPTX upload endpoint with validation in `backend/app/Http/Controllers/Api/V1/TemplatesController.php`
+- [ ] T035 [US3] Create `template_versions` migration and `TemplateVersion` model in `backend/database/migrations/..._create_template_versions_table.php` and `backend/app/Models/TemplateVersion.php`
+- [ ] T036 [US3] Implement PPTX upload endpoint with validation in `backend/app/Http/Controllers/Api/V1/TemplatesController.php`
+- [ ] T037 [US3] Implement PPTX sandbox/scanning before parsing (e.g., ClamAV scan or headless conversion) in `backend/app/Services/Template/TemplateScanner.php`
 - [ ] T038 [US3] Implement placeholder extraction on upload in `backend/app/Services/Template/PlaceholderExtractor.php`
 - [ ] T039 [US3] Implement thumbnail generation from first slide in `backend/app/Jobs/GenerateTemplateThumbnailJob.php`
 - [ ] T040 [US3] Implement template metadata submission and slug generation in `backend/app/Services/Template/TemplateService.php`
@@ -120,7 +120,7 @@
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T044 [P] Implement plan-based quota enforcement for generations and downloads in `backend/app/Services/Billing/QuotaService.php`
+- [ ] T044 [P] Implement usage quota enforcement for generations and downloads in `backend/app/Services/Billing/QuotaService.php`
 - [ ] T045 [P] Add rate limiting to authentication, generation, and public endpoints in `backend/app/Providers/RouteServiceProvider.php`
 - [ ] T046 [P] Add security headers and HTTPS enforcement middleware in `backend/app/Http/Middleware/SecurityHeaders.php`
 - [ ] T047 [P] Implement caching for template lists, categories, and popular templates in `backend/app/Services/Template/TemplateCacheService.php`
@@ -130,6 +130,8 @@
 - [ ] T051 [P] Implement backend integration tests for API contracts in `backend/tests/Feature/`
 - [ ] T052 [P] Generate and publish API documentation with OpenAPI/Scribe in `backend/resources/docs/`
 - [ ] T053 [P] Run validation scenarios from `quickstart.md` end-to-end
+- [ ] T054 [P] Implement audit logging for admin and security-sensitive actions in `backend/app/Services/Audit/AuditLogger.php`
+- [ ] T055 [P] Conduct WCAG 2.1 AA accessibility audit and remediate frontend issues in `frontend/src/components/`
 
 ---
 

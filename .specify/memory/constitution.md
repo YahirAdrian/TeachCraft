@@ -86,7 +86,6 @@ No new runtime language, framework, or database MAY be introduced without an Arc
 - All client-server communication MUST use HTTPS/TLS in production.
 - Sensitive data such as API keys, database credentials, and AI provider tokens MUST be stored in environment variables and encrypted at rest where the framework supports it.
 - Personally identifiable information (PII) SHOULD be minimized in AI prompts and MUST be sanitized in logs.
-- Database backups MUST be encrypted.
 
 ### File Upload Security
 - Only approved file types (PPTX for templates, image formats for thumbnails) MAY be accepted. MIME type and extension MUST be validated server-side.
@@ -255,4 +254,4 @@ This constitution is the highest engineering authority for TeachCraft. All contr
 - A compliance review SHOULD be performed at least quarterly, or whenever a principle is amended.
 - Disputes about interpretation MUST be resolved by referring to `/docs/` and this constitution; unresolved disputes require an ADR.
 
-**Version**: 1.0.0 | **Ratified**: 2026-06-29 | **Last Amended**: 2026-06-29
+**Version**: 2.0.0 | **Ratified**: 2026-06-29 | **Last Amended**: 2026-06-30

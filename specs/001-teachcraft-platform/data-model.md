@@ -11,15 +11,13 @@ This document describes the data entities, attributes, relationships, validation
 
 | Entity | Description |
 |--------|-------------|
-| `User` | Registered person with role (teacher or admin), plan, and profile. Teachers may create courses, generate worksheets, and upload templates. |
+| `User` | Registered person with role (teacher or admin) and profile. Teachers may create courses, generate worksheets, and upload templates. |
 | `Course` | Teaching context owned by a teacher (proficiency level, education level, age range, student count). |
 | `Template` | Reusable worksheet design uploaded by a teacher, including metadata, file paths, and placeholder definitions. |
 | `TemplateVersion` | Pre-filled example content created by the uploader for a template. |
 | `WorksheetGeneration` | Record of generated placeholder values and metadata for a specific template, course, and user. |
 | `Category` | Classification label for templates. |
 | `Tag` | Free-form keyword for templates. |
-| `Like` | User expression of appreciation for a template. |
-| `Comment` | User feedback on a template. |
 | `Bookmark` | User-curated list of favorite templates. |
 
 ---
@@ -38,7 +36,6 @@ Represents a registered platform user.
 | `password` | varchar | Nullable | Required for email-based users; null for OAuth-only users. |
 | `picture` | varchar | Nullable | Profile picture URL. |
 | `role` | enum | `"teacher"`, `"administrator"` | Teachers can upload templates and generate worksheets. |
-| `plan` | enum | `"hobby"`, `"pro"` | Determines usage quotas. |
 | `edu_preferences` | json | Nullable | General educational preferences for faster worksheet setup. |
 | `oauth_provider` | varchar | Nullable | e.g., `google`, for OAuth users. |
 | `oauth_id` | varchar | Nullable, unique per provider | External identity provider user id. |
@@ -47,15 +44,12 @@ Represents a registered platform user.
 **Validation rules**:
 - `email` must be a valid email and unique.
 - `role` defaults to `"teacher"`.
-- `plan` defaults to `"hobby"`.
 - Password, when present, must meet minimum strength policy.
 
 **Relationships**:
 - `User` 1→N `Course`
 - `User` 1→N `Template`
 - `User` 1→N `WorksheetGeneration`
-- `User` 1→N `Like`
-- `User` 1→N `Comment`
 - `User` 1→N `Bookmark`
 
 ---
@@ -116,8 +110,6 @@ Reusable worksheet design uploaded by a teacher.
 - `Template` N→1 `User`
 - `Template` 1→N `TemplateVersion`
 - `Template` 1→N `WorksheetGeneration`
-- `Template` 1→N `Like`
-- `Template` 1→N `Comment`
 - `Template` 1→N `Bookmark`
 - `Template` 1→N `Tag`
 - `Template` N→N `Category` (via `category_template` pivot)
@@ -216,25 +208,23 @@ Free-form keyword attached to templates.
 
 ---
 
-### `Like`, `Comment`, `Bookmark`
+### `Bookmark`
 
-Community engagement records.
+User-curated list of favorite templates.
 
-| Entity | Attributes | Constraints |
-|--------|------------|-------------|
-| `Like` | `id`, `user_id`, `template_id`, `timestamps` | Unique `(user_id, template_id)`. |
-| `Comment` | `id`, `user_id`, `template_id`, `comment` (text), `timestamps` | `comment` non-empty. |
-| `Bookmark` | `id`, `user_id`, `template_id`, `timestamps` | Unique `(user_id, template_id)`. |
+| Attribute | Type | Constraints | Notes |
+|-----------|------|-------------|-------|
+| `id` | bigint | Primary key | |
+| `user_id` | bigint | Foreign key → `users.id` | |
+| `template_id` | bigint | Foreign key → `templates.id` | |
+| `timestamps` | timestamps | | |
+
+**Validation rules**:
+- Unique `(user_id, template_id)`.
 
 **Relationships**:
-- All N→1 `User`
-- All N→1 `Template`
-
----
-
-## Usage Quotas
-
-Quotas are derived from the `User.plan` attribute and tracked against `WorksheetGeneration` (AI generations) and a separate download event log (PDF downloads). Exact numeric limits are a business decision and will be configured in the application layer.
+- `Bookmark` N→1 `User`
+- `Bookmark` N→1 `Template`
 
 ---
 

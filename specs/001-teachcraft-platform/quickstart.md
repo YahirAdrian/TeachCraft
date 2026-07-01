@@ -216,7 +216,7 @@ curl -o worksheet.pdf "{download_url}"
 
 ---
 
-## 7. Validate Community Features
+## 7. Validate Bookmarks
 
 ### Bookmark a Template
 
@@ -227,31 +227,11 @@ curl -X POST http://localhost:8000/api/v1/templates/1/bookmark \
 
 **Expected outcome**: 200 OK with `is_bookmarked: true`.
 
-### Like a Template
-
-```bash
-curl -X POST http://localhost:8000/api/v1/templates/1/like \
-  -H "Authorization: Bearer {token}"
-```
-
-**Expected outcome**: 200 OK with `is_liked: true` and incremented `likes_count`.
-
-### Comment on a Template
-
-```bash
-curl -X POST http://localhost:8000/api/v1/templates/1/comments \
-  -H "Authorization: Bearer {token}" \
-  -H "Content-Type: application/json" \
-  -d '{"comment":"Great template!"}'
-```
-
-**Expected outcome**: 201 Created with the new comment.
-
 ---
 
-## 8. Validate Quotas
+## 8. Validate Usage Quotas
 
-1. Generate worksheets until the hobby plan limit is reached.
+1. Generate worksheets until the configured usage quota is reached.
 2. Attempt one more generation.
 
 **Expected outcome**: 422 Unprocessable Entity with a quota-exceeded message.

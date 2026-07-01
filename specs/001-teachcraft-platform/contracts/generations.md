@@ -29,7 +29,7 @@ Request generation of a customized worksheet.
 }
 ```
 
-**Response 422 Unprocessable Entity** if the user has exceeded their generation quota.
+**Response 422 Unprocessable Entity** if the user has exceeded their generation usage quota.
 
 ## GET /jobs/{jobId}
 
@@ -155,4 +155,4 @@ Poll download job status and retrieve the file URL when complete.
 }
 ```
 
-**Response 422 Unprocessable Entity** if the user has exceeded their download quota.
+**Response 422 Unprocessable Entity** if the user has exceeded their download usage quota.

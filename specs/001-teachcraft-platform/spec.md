@@ -15,7 +15,7 @@
 - **Q1**: After a contributor submits a template, what is the publication behavior? → **A**: Templates are immediately public once technical validation passes.
 - **Q2**: Can one registered user act as both a teacher and a contributor? → **A**: Remove the contributor role; teachers can upload templates, and the system supports teachers and administrators only.
 - **Q3**: For each worksheet generation, what should the system persist? → **A**: Only the generated content mapping and metadata; files are regenerated on demand.
-- **Q4**: What should the hobby/pro plan quotas limit? → **A**: Number of generations and downloads, tracked separately.
+- **Q4**: What should the hobby/pro plan quotas limit? → **A**: No plan-based quotas will be defined in this phase; usage limits, if any, will be applied uniformly.
 - **Q5**: What are template versions? → **A**: Pre-filled example worksheets created by the uploader for a template.
 
 ## User Scenarios & Testing *(mandatory)*
@@ -70,12 +70,12 @@ A teacher wants to share a reusable worksheet design with the community. The tea
 
 ### Edge Cases
 
-- What happens when the AI-generated content is missing a required placeholder value?
-- How does the system handle a template file that contains no placeholders or malformed markers?
-- What happens when a teacher attempts to generate a worksheet without saving any course context?
-- How does the system respond when AI content generation fails or returns inappropriate material?
+- When an AI-generated content is missing a required placeholder value, the system will show an alert of incomplete content
+- Template files with no placeholders or malformed markers are considered invalid and the system rejects it. 
+- If a teacher doesn't have a course context defined,the template metadata is used to generate the worksheet.
+- When AI content generation fails, an alert is displayed to the user saying that there was an error.
 - What happens when a teacher uploads a file that is not a supported template format?
-- How does the system enforce usage limits for different user plans?
+- All uploaded files should have the supported template format, otherwise, they are not allowed. 
 
 ## Requirements *(mandatory)*
 
@@ -88,25 +88,24 @@ A teacher wants to share a reusable worksheet design with the community. The tea
 - **FR-005**: The system MUST provide a searchable and filterable template library.
 - **FR-006**: The system MUST allow teachers to preview template details, including metadata, placeholders, and available pre-filled example versions.
 - **FR-007**: The system MUST allow teachers to bookmark templates for quick access.
-- **FR-008**: The system MUST allow teachers to like and comment on published templates.
-- **FR-009**: The system MUST allow teachers to upload template files in the supported format.
-- **FR-010**: The system MUST extract placeholder markers from uploaded templates and validate their presence.
+- **FR-009**: The system MUST allow teachers to upload template files in the supported PPTX format.
+- **FR-010**: The system MUST extract `{{PLACEHOLDER_NAME}}` placeholder markers from uploaded templates and validate their presence.
 - **FR-011**: The system MUST allow teachers to add and edit template metadata, including title, description, category, and tags.
 - **FR-013**: The system MUST generate educational content tailored to the selected template placeholders, course context, and teacher-provided instructions.
 - **FR-014**: The system MUST validate generated content for completeness, length, and appropriateness before creating a worksheet.
 - **FR-015**: The system MUST inject validated generated content into template placeholders to produce a completed worksheet.
 - **FR-016**: The system MUST convert generated worksheets into print-ready PDF documents for download.
 - **FR-017**: The system MUST save the generated content mapping and metadata of worksheets to a teacher's workspace for future access and regeneration.
-- **FR-018**: The system MUST enforce plan-based usage quotas for AI worksheet generations and PDF downloads, tracked separately.
+- **FR-018**: The system MUST enforce usage quotas for AI worksheet generations and PDF downloads, tracked separately.
 
 ### Key Entities *(include if feature involves data)*
 
-- **User**: A registered person who may act as a teacher or administrator. Teachers can create courses, generate worksheets, and upload templates. Key attributes include identity, role, plan, and educational preferences.
+- **User**: A registered person who may act as a teacher or administrator. Teachers can create courses, generate worksheets, and upload templates. Key attributes include identity, role, and educational preferences.
 - **Course**: A teaching context defined by a teacher, including proficiency level, education level, student age range, and student count. A user may have many courses.
 - **Template**: A reusable worksheet design uploaded by a teacher, including metadata, placeholders, and file assets. Templates may have categories and tags.
 - **Template Version**: A pre-filled example worksheet created by the uploader for a template, allowing teachers to start from existing content instead of generating from scratch.
 - **Worksheet Generation**: A record of customized content produced for a specific template and course, including the generated placeholder values and metadata. Final files are regenerated on demand from this record.
-- **Bookmark / Like / Comment**: Community engagement records that link users to templates.
+- **Bookmark**: Community engagement records that link users to templates.
 
 ## Success Criteria *(mandatory)*
 
