@@ -12,12 +12,16 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['name', 'email', 'password', 'picture', 'plan', 'edu_preferences', 'is_admin'])]
+#[Fillable(['name', 'email', 'password', 'role', 'picture', 'plan', 'edu_preferences', 'is_admin'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasApiTokens, HasFactory, Notifiable;
+
+    public const ROLE_TEACHER = 'teacher';
+
+    public const ROLE_ADMIN = 'admin';
 
     /**
      * Get the attributes that should be cast.
@@ -32,6 +36,16 @@ class User extends Authenticatable
             'is_admin' => 'boolean',
             'edu_preferences' => 'array',
         ];
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === self::ROLE_ADMIN;
+    }
+
+    public function isTeacher(): bool
+    {
+        return $this->role === self::ROLE_TEACHER;
     }
 
     public function courses(): HasMany

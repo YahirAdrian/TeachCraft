@@ -8,19 +8,29 @@
 
 **Input**: User description: "Create a new feature specification called \"Project Foundation\" for TeachCraft. Scope: Laravel backend setup, React frontend setup, Authentication foundation, API structure, Database connection. Do not include: AI generation, Template Engine, PDF export, Worksheet generation"
 
+## Clarifications
+
+### Session 2026-07-01
+
+- **Q**: What exact password complexity rules should the registration form enforce? → **A**: Minimum 8 characters with at least one uppercase letter, one lowercase letter, and one number.
+- **Q**: What token expiration policy should Sanctum tokens use for the foundation? → **A**: Tokens expire after 24 hours.
+- **Q**: How should administrator accounts be created in the foundation? → **A**: Admins are created only via database seeders or artisan commands; no admin-promotion UI is included in the foundation.
+- **Q**: What should happen when a logged-out user tries to access a protected route? → **A**: Web UI routes redirect to the login page; API routes return a 401 JSON response.
+- **Q**: Is the user's display name required during registration? → **A**: Yes, name is required during registration.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Teacher Registers and Logs In (Priority: P1)
 
-An English teacher visits TeachCraft for the first time and creates an account so they can access the platform. After registering, they log in and land on a dashboard where they can navigate to future features such as the template library.
+An English teacher visits TeachCraft for the first time and creates an account with their name, email, and a secure password so they can access the platform. After registering, they log in and land on a dashboard where they can navigate to future features such as the template library.
 
 **Why this priority**: Authentication is the entry gate for every other user-facing feature. Without it, teachers cannot save work, access personalized content, or use the platform securely.
 
-**Independent Test**: A teacher can register with an email and password, log in, and view a protected dashboard. This can be verified end-to-end through the user interface and the API.
+**Independent Test**: A teacher can register with a name, email, and password, log in, and view a protected dashboard. This can be verified end-to-end through the user interface and the API.
 
 **Acceptance Scenarios**:
 
-1. **Given** a teacher is on the registration page, **When** they submit a valid email and password, **Then** an account is created and they are redirected to the login page or automatically signed in.
+1. **Given** a teacher is on the registration page, **When** they submit a valid name, email, and password, **Then** an account is created and they are redirected to the login page or automatically signed in.
 2. **Given** a registered teacher is on the login page, **When** they submit correct credentials, **Then** they are authenticated and redirected to their dashboard.
 3. **Given** an unauthenticated teacher, **When** they try to access a protected page, **Then** they are redirected to the login page.
 4. **Given** a teacher submits invalid or duplicate registration data, **When** the form is validated, **Then** they receive a clear, user-friendly error message and the account is not created.
@@ -61,19 +71,25 @@ A visitor lands on the TeachCraft homepage before creating an account. They see 
 ### Edge Cases
 
 - What happens when a user registers with an email address that already exists?
+The system will throw an 'email in use' error, since email fields are unique
 - How does the system handle login attempts with incorrect credentials?
+Showing an error message 'Invalid login credential' below the login form.
 - What is displayed when a logged-out user attempts to access a protected route?
+For web UI routes, the user is redirected to the login page. For API routes, the server returns a 401 Unauthorized JSON response with a clear error message.
 - How does the system behave if the database is unavailable during authentication?
+Displaying an alert with an error message telling that the service is temporarily unavailable and to try later.
 - What happens if a user submits a password that does not meet minimum strength requirements?
+The form rejects the password and displays a clear message explaining that passwords must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, and one number. The account is not created until a valid password is provided.
 - How are validation errors communicated across the interface and the API?
+Through user-friendly clear error messages or alerts in the interface. No stack-traceable errors will be displayed.
 
 ## Requirements *(mandatory)*
 
 ### Functional Requirements
 
-- **FR-001**: The system MUST allow new users to register with a valid email address and a secure password.
+- **FR-001**: The system MUST allow new users to register with a name, a valid email address, and a secure password. A secure password is defined as at least 8 characters containing at least one uppercase letter, one lowercase letter, and one number.
 - **FR-002**: The system MUST authenticate registered users using their email address and password.
-- **FR-003**: The system MUST maintain an authenticated session or token so users can access protected areas without re-authenticating on every action.
+- **FR-003**: The system MUST maintain an authenticated session or token so users can access protected areas without re-authenticating on every action. Access tokens expire after 24 hours, after which the user must log in again.
 - **FR-004**: The system MUST support at least two user roles: a default teacher role and an administrator role.
 - **FR-005**: The system MUST restrict administrative functions to users with the administrator role.
 - **FR-006**: The system MUST persist user accounts, credentials, and roles in the database.
@@ -104,7 +120,7 @@ A visitor lands on the TeachCraft homepage before creating an account. They see 
 ## Assumptions
 
 - Email and password authentication is sufficient for the foundation; OAuth or single sign-on will be added in a later feature.
-- The default user role is "teacher," and an explicit administrator flag or role assignment is required for admin access.
+- The default user role is "teacher." Administrator accounts are created only via database seeders or command-line tools in the foundation; no UI for promoting users to admin is included.
 - The platform will be deployed behind HTTPS in production so encrypted transport can be enforced.
 - Environment-specific configuration such as database credentials and application secrets will be managed outside of source control.
 - The frontend and backend will run as separate services that communicate through the versioned API.
