@@ -20,14 +20,14 @@
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Verify Laravel project structure and required PHP version in `backend/composer.json`
-- [ ] T002 Install and configure Laravel Sanctum in `backend/` (update `composer.json`, publish config, run migrations)
-- [ ] T003 [P] Update `backend/.env.example` with all required variables (database, app key, Sanctum, frontend URL, mail placeholders)
-- [ ] T004 [P] Configure CORS in `backend/config/cors.php` to allow the frontend dev server origin
-- [ ] T005 Initialize Vite React TypeScript project in `frontend/` (scaffold `index.html`, `src/main.tsx`, `src/App.tsx`, `package.json`, `tsconfig.json`, `vite.config.ts`)
-- [ ] T006 [P] Install frontend dependencies in `frontend/package.json` (Tailwind CSS, PostCSS, Autoprefixer, React Router, TanStack Query, axios)
-- [ ] T007 [P] Configure Tailwind CSS in `frontend/tailwind.config.js`, `frontend/postcss.config.js`, and `frontend/src/index.css`
-- [ ] T008 [P] Configure TypeScript path aliases in `frontend/tsconfig.json` and set up ESLint/Prettier with initial rules
+- [x] T001 Verify Laravel project structure and required PHP version in `backend/composer.json`
+- [x] T002 Install and configure Laravel Sanctum in `backend/` (update `composer.json`, publish config, run migrations)
+- [x] T003 [P] Update `backend/.env.example` with all required variables (database, app key, Sanctum, frontend URL, mail placeholders)
+- [x] T004 [P] Configure CORS in `backend/config/cors.php` to allow the frontend dev server origin
+- [x] T005 Initialize Vite React TypeScript project in `frontend/` (scaffold `index.html`, `src/main.tsx`, `src/App.tsx`, `package.json`, `tsconfig.json`, `vite.config.ts`)
+- [x] T006 [P] Install frontend dependencies in `frontend/package.json` (Tailwind CSS, PostCSS, Autoprefixer, React Router, TanStack Query, axios)
+- [x] T007 [P] Configure Tailwind CSS in `frontend/tailwind.config.js`, `frontend/postcss.config.js`, and `frontend/src/index.css`
+- [x] T008 [P] Configure TypeScript path aliases in `frontend/tsconfig.json` and set up ESLint/Prettier with initial rules
 
 ---
 
@@ -37,12 +37,12 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T009 Extend the users migration in `backend/database/migrations/` to add the `role` column with default `teacher`
-- [ ] T010 Define the `User` model in `backend/app/Models/User.php` with fillable fields, hidden password, casts, and role helper methods
-- [ ] T011 [P] Create `AdminUserSeeder` in `backend/database/seeders/AdminUserSeeder.php` with a documented default admin account
-- [ ] T012 Set up the `/api/v1/` route group in `backend/routes/api.php` with versioned namespace and middleware
-- [ ] T013 [P] Configure Sanctum guards and 24-hour token expiration in `backend/config/sanctum.php` and `backend/config/auth.php`
-- [ ] T014 [P] Create a base API resource or response helper in `backend/app/Http/Resources/Api/V1/` for consistent JSON responses
+- [x] T009 Extend the users migration in `backend/database/migrations/` to add the `role` column with default `teacher`
+- [x] T010 Define the `User` model in `backend/app/Models/User.php` with fillable fields, hidden password, casts, and role helper methods
+- [x] T011 [P] Create `AdminUserSeeder` in `backend/database/seeders/AdminUserSeeder.php` with a documented default admin account
+- [x] T012 Set up the `/api/v1/` route group in `backend/routes/api.php` with versioned namespace and middleware
+- [x] T013 [P] Configure Sanctum guards and 24-hour token expiration in `backend/config/sanctum.php` and `backend/config/auth.php`
+- [x] T014 [P] Create a base API resource or response helper in `backend/app/Http/Resources/Api/V1/` for consistent JSON responses
 
 **Checkpoint**: Foundation ready — user story implementation can now begin in parallel
 
@@ -56,34 +56,34 @@
 
 ### Tests for User Story 1
 
-- [ ] T015 [P] [US1] Write backend feature test for registration in `backend/tests/Feature/Api/V1/Auth/RegisterTest.php`
-- [ ] T016 [P] [US1] Write backend feature test for password complexity validation in `backend/tests/Feature/Api/V1/Auth/PasswordValidationTest.php`
-- [ ] T017 [P] [US1] Write backend feature test for login in `backend/tests/Feature/Api/V1/Auth/LoginTest.php`
-- [ ] T018 [P] [US1] Write backend feature test for logout in `backend/tests/Feature/Api/V1/Auth/LogoutTest.php`
-- [ ] T019 [P] [US1] Write unit test for `RegisterService` in `backend/tests/Unit/Services/Auth/RegisterServiceTest.php`
-- [ ] T020 [P] [US1] Write unit test for `LoginService` in `backend/tests/Unit/Services/Auth/LoginServiceTest.php`
+- [x] T015 [P] [US1] Write backend feature test for registration in `backend/tests/Feature/Api/V1/Auth/RegisterTest.php`
+- [x] T016 [P] [US1] Write backend feature test for password complexity validation in `backend/tests/Feature/Api/V1/Auth/PasswordValidationTest.php`
+- [x] T017 [P] [US1] Write backend feature test for login in `backend/tests/Feature/Api/V1/Auth/LoginTest.php`
+- [x] T018 [P] [US1] Write backend feature test for logout in `backend/tests/Feature/Api/V1/Auth/LogoutTest.php`
+- [x] T019 [P] [US1] Write unit test for `RegisterService` in `backend/tests/Unit/Services/Auth/RegisterServiceTest.php`
+- [x] T020 [P] [US1] Write unit test for `LoginService` in `backend/tests/Unit/Services/Auth/LoginServiceTest.php`
 
 ### Backend Implementation for User Story 1
 
-- [ ] T021 [P] [US1] Create `RegisterRequest` in `backend/app/Http/Requests/Api/V1/Auth/RegisterRequest.php` with name, email, password confirmation, and password-complexity rules
-- [ ] T022 [P] [US1] Create `LoginRequest` in `backend/app/Http/Requests/Api/V1/Auth/LoginRequest.php`
-- [ ] T023 [US1] Implement `RegisterService` in `backend/app/Services/Auth/RegisterService.php` (depends on T021)
-- [ ] T024 [US1] Implement `LoginService` in `backend/app/Services/Auth/LoginService.php` (depends on T022)
-- [ ] T025 [US1] Implement `AuthController` in `backend/app/Http/Controllers/Api/V1/AuthController.php` exposing register, login, logout, and me (depends on T023, T024)
-- [ ] T026 [US1] Register auth routes under `/api/v1/auth` in `backend/routes/api.php` (depends on T025)
-- [ ] T027 [P] [US1] Apply rate limiting to auth endpoints in `backend/routes/api.php` or via `backend/app/Providers/RouteServiceProvider.php`
+- [x] T021 [P] [US1] Create `RegisterRequest` in `backend/app/Http/Requests/Api/V1/Auth/RegisterRequest.php` with name, email, password confirmation, and password-complexity rules
+- [x] T022 [P] [US1] Create `LoginRequest` in `backend/app/Http/Requests/Api/V1/Auth/LoginRequest.php`
+- [x] T023 [US1] Implement `RegisterService` in `backend/app/Services/Auth/RegisterService.php` (depends on T021)
+- [x] T024 [US1] Implement `LoginService` in `backend/app/Services/Auth/LoginService.php` (depends on T022)
+- [x] T025 [US1] Implement `AuthController` in `backend/app/Http/Controllers/Api/V1/AuthController.php` exposing register, login, logout, and me (depends on T023, T024)
+- [x] T026 [US1] Register auth routes under `/api/v1/auth` in `backend/routes/api.php` (depends on T025)
+- [x] T027 [P] [US1] Apply rate limiting to auth endpoints in `backend/routes/api.php` or via `backend/app/Providers/RouteServiceProvider.php`
 
 ### Frontend Implementation for User Story 1
 
-- [ ] T028 [P] [US1] Define authentication TypeScript types in `frontend/src/types/auth.ts`
-- [ ] T029 [P] [US1] Create API client with base URL and token interceptor in `frontend/src/services/api.ts`
-- [ ] T030 [P] [US1] Create auth service methods in `frontend/src/services/auth.ts` (register, login, logout, fetch user)
-- [ ] T031 [US1] Implement `AuthContext` in `frontend/src/contexts/AuthContext.tsx` (depends on T030)
-- [ ] T032 [P] [US1] Create `useAuth` hook in `frontend/src/hooks/useAuth.ts` (depends on T031)
-- [ ] T033 [P] [US1] Create `RegisterPage` in `frontend/src/pages/RegisterPage.tsx` with name, email, password, and confirmation fields
-- [ ] T034 [P] [US1] Create `LoginPage` in `frontend/src/pages/LoginPage.tsx`
-- [ ] T035 [P] [US1] Create `DashboardPage` in `frontend/src/pages/DashboardPage.tsx`
-- [ ] T036 [US1] Configure protected routes in `frontend/src/router/index.tsx` with redirect-to-login for unauthenticated UI access (depends on T032, T033, T034, T035)
+- [x] T028 [P] [US1] Define authentication TypeScript types in `frontend/src/types/auth.ts`
+- [x] T029 [P] [US1] Create API client with base URL and token interceptor in `frontend/src/services/api.ts`
+- [x] T030 [P] [US1] Create auth service methods in `frontend/src/services/auth.ts` (register, login, logout, fetch user)
+- [x] T031 [US1] Implement `AuthContext` in `frontend/src/contexts/AuthContext.tsx` (depends on T030)
+- [x] T032 [P] [US1] Create `useAuth` hook in `frontend/src/hooks/useAuth.ts` (depends on T031)
+- [x] T033 [P] [US1] Create `RegisterPage` in `frontend/src/pages/RegisterPage.tsx` with name, email, password, and confirmation fields
+- [x] T034 [P] [US1] Create `LoginPage` in `frontend/src/pages/LoginPage.tsx`
+- [x] T035 [P] [US1] Create `DashboardPage` in `frontend/src/pages/DashboardPage.tsx`
+- [x] T036 [US1] Configure protected routes in `frontend/src/router/index.tsx` with redirect-to-login for unauthenticated UI access (depends on T032, T033, T034, T035)
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -97,22 +97,22 @@
 
 ### Tests for User Story 2
 
-- [ ] T037 [P] [US2] Write feature test for admin user listing in `backend/tests/Feature/Api/V1/Users/ListUsersTest.php`
-- [ ] T038 [P] [US2] Write feature test for non-admin access denial in `backend/tests/Feature/Api/V1/Users/ListUsersAuthorizationTest.php`
-- [ ] T039 [P] [US2] Write unit test for `UserPolicy` in `backend/tests/Unit/Policies/UserPolicyTest.php`
+- [x] T037 [P] [US2] Write feature test for admin user listing in `backend/tests/Feature/Api/V1/Users/ListUsersTest.php`
+- [x] T038 [P] [US2] Write feature test for non-admin access denial in `backend/tests/Feature/Api/V1/Users/ListUsersAuthorizationTest.php`
+- [x] T039 [P] [US2] Write unit test for `UserPolicy` in `backend/tests/Unit/Policies/UserPolicyTest.php`
 
 ### Backend Implementation for User Story 2
 
-- [ ] T040 [P] [US2] Create `UserPolicy` in `backend/app/Policies/UserPolicy.php` with a `viewAny` rule restricted to admins
-- [ ] T041 [P] [US2] Register authorization gates and policy mappings in `backend/app/Providers/AuthServiceProvider.php`
-- [ ] T042 [US2] Implement `UserController` list method in `backend/app/Http/Controllers/Api/V1/UserController.php` (depends on T040)
-- [ ] T043 [US2] Register users route under `/api/v1/users` in `backend/routes/api.php` with auth and admin middleware (depends on T042)
+- [x] T040 [P] [US2] Create `UserPolicy` in `backend/app/Policies/UserPolicy.php` with a `viewAny` rule restricted to admins
+- [x] T041 [P] [US2] Register authorization gates and policy mappings in `backend/app/Providers/AuthServiceProvider.php`
+- [x] T042 [US2] Implement `UserController` list method in `backend/app/Http/Controllers/Api/V1/UserController.php` (depends on T040)
+- [x] T043 [US2] Register users route under `/api/v1/users` in `backend/routes/api.php` with auth and admin middleware (depends on T042)
 
 ### Frontend Implementation for User Story 2
 
-- [ ] T044 [P] [US2] Create `UsersPage` in `frontend/src/pages/UsersPage.tsx`
-- [ ] T045 [US2] Add admin-only route for `UsersPage` in `frontend/src/router/index.tsx` (depends on T044)
-- [ ] T046 [US2] Handle 403 responses gracefully in `frontend/src/services/api.ts` error interceptor (depends on T029)
+- [x] T044 [P] [US2] Create `UsersPage` in `frontend/src/pages/UsersPage.tsx`
+- [x] T045 [US2] Add admin-only route for `UsersPage` in `frontend/src/router/index.tsx` (depends on T044)
+- [x] T046 [US2] Handle 403 responses gracefully in `frontend/src/services/api.ts` error interceptor (depends on T029)
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work once US1 login is functional
 
@@ -126,19 +126,19 @@
 
 ### Tests for User Story 3
 
-- [ ] T047 [P] [US3] Write frontend unit test for `MainLayout` in `frontend/tests/unit/components/layout/MainLayout.test.tsx`
-- [ ] T048 [P] [US3] Write frontend unit test for `Header` navigation links in `frontend/tests/unit/components/layout/Header.test.tsx`
+- [x] T047 [P] [US3] Write frontend unit test for `MainLayout` in `frontend/tests/unit/components/layout/MainLayout.test.tsx`
+- [x] T048 [P] [US3] Write frontend unit test for `Header` navigation links in `frontend/tests/unit/components/layout/Header.test.tsx`
 
 ### Frontend Implementation for User Story 3
 
-- [ ] T049 [P] [US3] Create `Button` component in `frontend/src/components/ui/Button.tsx`
-- [ ] T050 [P] [US3] Create `Input` component in `frontend/src/components/ui/Input.tsx`
-- [ ] T051 [P] [US3] Create `Header` component in `frontend/src/components/layout/Header.tsx`
-- [ ] T052 [P] [US3] Create `Footer` component in `frontend/src/components/layout/Footer.tsx`
-- [ ] T053 [US3] Create `MainLayout` component in `frontend/src/components/layout/MainLayout.tsx` (depends on T051, T052)
-- [ ] T054 [P] [US3] Create `HomePage` in `frontend/src/pages/HomePage.tsx`
-- [ ] T055 [US3] Wrap public routes with `MainLayout` in `frontend/src/router/index.tsx` (depends on T053, T054)
-- [ ] T056 [P] [US3] Apply consistent Tailwind styling classes across `frontend/src/pages/LoginPage.tsx`, `frontend/src/pages/RegisterPage.tsx`, and `frontend/src/pages/HomePage.tsx`
+- [x] T049 [P] [US3] Create `Button` component in `frontend/src/components/ui/Button.tsx`
+- [x] T050 [P] [US3] Create `Input` component in `frontend/src/components/ui/Input.tsx`
+- [x] T051 [P] [US3] Create `Header` component in `frontend/src/components/layout/Header.tsx`
+- [x] T052 [P] [US3] Create `Footer` component in `frontend/src/components/layout/Footer.tsx`
+- [x] T053 [US3] Create `MainLayout` component in `frontend/src/components/layout/MainLayout.tsx` (depends on T051, T052)
+- [x] T054 [P] [US3] Create `HomePage` in `frontend/src/pages/HomePage.tsx`
+- [x] T055 [US3] Wrap public routes with `MainLayout` in `frontend/src/router/index.tsx` (depends on T053, T054)
+- [x] T056 [P] [US3] Apply consistent Tailwind styling classes across `frontend/src/pages/LoginPage.tsx`, `frontend/src/pages/RegisterPage.tsx`, and `frontend/src/pages/HomePage.tsx`
 
 **Checkpoint**: All user stories should now be functional once US1 login is functional
 
@@ -148,14 +148,14 @@
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T057 [P] Apply rate limiting to public API endpoints in `backend/routes/api.php` or via `backend/app/Providers/RouteServiceProvider.php`
-- [ ] T058 [P] Run Laravel Pint code style checks on `backend/` and fix any issues
-- [ ] T059 [P] Run frontend linter/formatter on `frontend/src/` and fix any issues
-- [ ] T060 [P] Run backend test suite with `php artisan test` and fix failures
-- [ ] T061 [P] Run frontend test suite with `npm run test` and fix failures
-- [ ] T062 [P] Verify `backend/.env.example` documents every required environment variable
-- [ ] T063 [P] Update `docs/quickstart.md` with the final setup steps for the Project Foundation milestone
-- [ ] T064 Execute the validation steps in `specs/001-project-foundation/quickstart.md` end-to-end
+- [x] T057 [P] Apply rate limiting to public API endpoints in `backend/routes/api.php` or via `backend/app/Providers/RouteServiceProvider.php`
+- [x] T058 [P] Run Laravel Pint code style checks on `backend/` and fix any issues
+- [x] T059 [P] Run frontend linter/formatter on `frontend/src/` and fix any issues
+- [x] T060 [P] Run backend test suite with `php artisan test` and fix failures
+- [x] T061 [P] Run frontend test suite with `npm run test` and fix failures
+- [x] T062 [P] Verify `backend/.env.example` documents every required environment variable
+- [x] T063 [P] Update `docs/quickstart.md` with the final setup steps for the Project Foundation milestone
+- [x] T064 Execute the validation steps in `specs/001-project-foundation/quickstart.md` end-to-end
 
 ---
 
