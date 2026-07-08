@@ -153,3 +153,22 @@ npx prettier --write src tests
 - **CORS errors**: Ensure `FRONTEND_URL` in `backend/.env` matches the frontend dev server URL and that `config/cors.php` allows it.
 - **Database connection failures**: Verify MySQL is running and the credentials in `.env` are correct.
 - **Token not sent**: Confirm the frontend API client attaches the `Authorization: Bearer <token>` header to authenticated requests.
+
+## 8. UI Redesign
+
+The frontend now uses Tailwind CSS 4 with a CSS-first `@theme` block
+in `frontend/src/index.css` that mirrors `assets/palette.css`. The
+brand assets in `assets/` are mirrored into `frontend/src/assets/`
+(Vite-bundleable) and `backend/assets/` (backend-accessible).
+
+To refresh both mirrors, run:
+
+```bash
+node frontend/scripts/sync-assets.mjs
+```
+
+For the redesigned pages, design-system primitives, layouts, contracts,
+and end-to-end validation steps, see
+[`specs/003-ui-redesign/quickstart.md`](../specs/003-ui-redesign/quickstart.md)
+and the contracts in
+[`specs/003-ui-redesign/contracts/`](../specs/003-ui-redesign/contracts/).

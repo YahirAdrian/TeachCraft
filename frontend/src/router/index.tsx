@@ -2,10 +2,14 @@ import type { ReactElement } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { MainLayout } from '../components/layout/MainLayout'
+import { PublicLayout } from '../components/layout/PublicLayout'
+import { AuthLayout } from '../components/layout/AuthLayout'
+import { DashboardLayout } from '../components/layout/DashboardLayout'
 import { DashboardPage } from '../pages/DashboardPage'
 import { HomePage } from '../pages/HomePage'
 import { LoginPage } from '../pages/LoginPage'
 import { RegisterPage } from '../pages/RegisterPage'
+import { TemplateLibraryPage } from '../pages/TemplateLibraryPage'
 import { UsersPage } from '../pages/UsersPage'
 
 function ProtectedRoute({ children }: { children: ReactElement }) {
@@ -46,7 +50,7 @@ export function Router() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={<MainLayout />}>
+        <Route element={<PublicLayout />}>
           <Route
             path="/"
             element={
@@ -55,6 +59,9 @@ export function Router() {
               </PublicRoute>
             }
           />
+        </Route>
+
+        <Route element={<AuthLayout />}>
           <Route
             path="/login"
             element={
@@ -71,6 +78,9 @@ export function Router() {
               </PublicRoute>
             }
           />
+        </Route>
+
+        <Route element={<DashboardLayout />}>
           <Route
             path="/dashboard"
             element={
@@ -79,6 +89,17 @@ export function Router() {
               </ProtectedRoute>
             }
           />
+          <Route
+            path="/explore"
+            element={
+              <ProtectedRoute>
+                <TemplateLibraryPage />
+              </ProtectedRoute>
+            }
+          />
+        </Route>
+
+        <Route element={<MainLayout />}>
           <Route
             path="/users"
             element={

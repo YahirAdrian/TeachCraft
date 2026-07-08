@@ -1,9 +1,13 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
-import { Button } from '../components/ui/Button'
 import { Input } from '../components/ui/Input'
+import { Button } from '../components/ui/Button'
 
+/**
+ * Register page (US3). Renders the sign-up card content for the
+ * `AuthLayout` using the same visual language as the login page.
+ */
 export function RegisterPage() {
   const { register } = useAuth()
   const navigate = useNavigate()
@@ -41,55 +45,75 @@ export function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-      <div className="w-full max-w-md bg-white p-8 rounded-lg shadow-md">
-        <h1 className="text-2xl font-bold text-gray-900 mb-6 text-center">Create your account</h1>
-        {error && <div className="mb-4 p-3 bg-red-50 text-red-700 rounded-md text-sm">{error}</div>}
-        <form onSubmit={handleSubmit}>
-          <Input
-            label="Name"
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            required
-          />
-          <Input
-            label="Email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-          <Input
-            label="Password"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            minLength={8}
-          />
-          <p className="text-xs text-gray-500 mb-4">
-            Password must be at least 8 characters and contain an uppercase letter, a lowercase
-            letter, and a number.
-          </p>
-          <Input
-            label="Confirm Password"
-            type="password"
-            value={passwordConfirmation}
-            onChange={(e) => setPasswordConfirmation(e.target.value)}
-            required
-          />
-          <Button type="submit" className="w-full" disabled={isLoading}>
-            {isLoading ? 'Creating account...' : 'Register'}
-          </Button>
-        </form>
-        <p className="mt-4 text-center text-sm text-gray-600">
-          Already have an account?{' '}
-          <a href="/login" className="text-indigo-600 hover:underline">
-            Log in
-          </a>
+    <div data-testid="register-page">
+      <h1 className="text-2xl font-bold text-center text-gray-900 mb-2">Create your account</h1>
+      <p className="text-center text-sm text-gray-600 mb-6">
+        Sign up to start creating personalized worksheets.
+      </p>
+
+      {error && (
+        <div
+          role="alert"
+          className="mb-4 p-3 bg-neon-carrot-50 text-neon-carrot-700 rounded-md text-sm"
+        >
+          {error}
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit} noValidate>
+        <Input
+          label="Full name"
+          type="text"
+          placeholder="Enter your name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          required
+          autoComplete="name"
+        />
+        <Input
+          label="Email address"
+          type="email"
+          placeholder="Enter your email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+          autoComplete="email"
+        />
+        <Input
+          label="Password"
+          type="password"
+          placeholder="Create a password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+          autoComplete="new-password"
+          minLength={8}
+        />
+        <p className="text-xs text-gray-500 -mt-3 mb-4">
+          Password must be at least 8 characters and contain an uppercase letter, a lowercase
+          letter, and a number.
         </p>
-      </div>
+        <Input
+          label="Confirm password"
+          type="password"
+          placeholder="Confirm your password"
+          value={passwordConfirmation}
+          onChange={(e) => setPasswordConfirmation(e.target.value)}
+          required
+          autoComplete="new-password"
+        />
+
+        <Button type="submit" size="lg" className="w-full" disabled={isLoading}>
+          {isLoading ? 'Creating account...' : 'Create account'}
+        </Button>
+      </form>
+
+      <p className="mt-6 text-center text-sm text-gray-600">
+        Already have an account?{' '}
+        <Link to="/login" className="text-sherwood-green-700 hover:underline font-medium">
+          Sign in
+        </Link>
+      </p>
     </div>
   )
 }

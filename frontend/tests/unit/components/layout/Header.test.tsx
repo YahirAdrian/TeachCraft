@@ -1,16 +1,16 @@
 import { render, screen } from '@testing-library/react'
-import { AuthProvider } from '../../../../src/contexts/AuthProvider'
+import { MemoryRouter } from 'react-router-dom'
 import { Header } from '../../../../src/components/layout/Header'
 
 describe('Header', () => {
   it('shows public navigation when logged out', () => {
     render(
-      <AuthProvider>
+      <MemoryRouter>
         <Header />
-      </AuthProvider>
+      </MemoryRouter>
     )
 
-    expect(screen.getByText('Log in')).toBeInTheDocument()
-    expect(screen.getByText('Register')).toBeInTheDocument()
+    expect(screen.getByText('Login')).toBeInTheDocument()
+    expect(screen.getByText('Sign in')).toBeInTheDocument()
   })
 })

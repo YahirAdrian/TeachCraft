@@ -1,6 +1,42 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-sherwood-green-50: #edfcf5;
+  --color-sherwood-green-100: #d4f7e4;
+  --color-sherwood-green-200: #aceece;
+  --color-sherwood-green-300: #76dfb3;
+  --color-sherwood-green-400: #3fc892;
+  --color-sherwood-green-500: #1cad79;
+  --color-sherwood-green-600: #0f8c62;
+  --color-sherwood-green-700: #0c7051;
+  --color-sherwood-green-800: #0c5941;
+  --color-sherwood-green-900: #0b4937;
+  --color-sherwood-green-950: #05291f;
+
+  --color-secondary-50: #f2f8fc;
+  --color-secondary-100: #e2eef7;
+  --color-secondary-200: #cbe2f2;
+  --color-secondary-300: #a8cfe8;
+  --color-secondary-400: #7eb5dc;
+  --color-secondary-500: #609bd1;
+  --color-secondary-600: #4c82c4;
+  --color-secondary-700: #4270b3;
+  --color-secondary-800: #3b5c92;
+  --color-secondary-900: #2b4162;
+  --color-secondary-950: #233148;
+
+  --color-neon-carrot-50: #fff8ed;
+  --color-neon-carrot-100: #ffefd5;
+  --color-neon-carrot-200: #fedcaa;
+  --color-neon-carrot-300: #fcc175;
+  --color-neon-carrot-400: #fa9f42;
+  --color-neon-carrot-500: #f88017;
+  --color-neon-carrot-600: #e9640d;
+  --color-neon-carrot-700: #c14b0d;
+  --color-neon-carrot-800: #993c13;
+  --color-neon-carrot-900: #7b3313;
+  --color-neon-carrot-950: #431707;
+}
 
 body {
   margin: 0;

@@ -17,8 +17,8 @@ describe('MainLayout', () => {
       </AuthProvider>
     )
 
-    expect(screen.getByText('TeachCraft')).toBeInTheDocument()
-    expect(screen.getByText(/All rights reserved/)).toBeInTheDocument()
+    expect(screen.getByText('Teach')).toBeInTheDocument()
+    expect(screen.getByText('Craft')).toBeInTheDocument()
     expect(screen.getByText('Content')).toBeInTheDocument()
   })
 })
