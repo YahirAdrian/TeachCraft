@@ -1,15 +1,5 @@
 @root{
-	--color-watercourse-50: #edfcf5;
-	--color-watercourse-100: #d4f7e4;
-	--color-watercourse-200: #aceece;
-	--color-watercourse-300: #76dfb2;
-	--color-watercourse-400: #3ec992;
-	--color-watercourse-500: #1bae79;
-	--color-watercourse-600: #0e8d62;
-	--color-watercourse-700: #0b6e4f;
-	--color-watercourse-800: #0c5941;
-	--color-watercourse-900: #0b4937;
-	--color-watercourse-950: #05291f;
+	/* Primary color*/
 
 
 
@@ -25,7 +15,20 @@
 	--color-sherwood-green-900: #0b4937;
 	--color-sherwood-green-950: #05291f;
 
+	/* Secondary color*/
+	--color-secondary-50:  #F2F8FC;
+  --color-secondary-100: #E2EEF7;
+  --color-secondary-200: #CBE2F2;
+  --color-secondary-300: #A8CFE8;
+  --color-secondary-400: #7EB5DC;
+  --color-secondary-500: #609BD1;
+  --color-secondary-600: #4C82C4;
+  --color-secondary-700: #4270B3;
+  --color-secondary-800: #3B5C92;
+  --color-secondary-900: #2B4162;
+  --color-secondary-950: #233148;
 
+	/*Accent color*/
 	--color-neon-carrot-50: #fff8ed;
 	--color-neon-carrot-100: #ffefd5;
 	--color-neon-carrot-200: #fedcaa;
