@@ -14,7 +14,7 @@ class UserPolicyTest extends TestCase
     public function test_admin_can_view_any_user(): void
     {
         $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
-        $policy = new UserPolicy();
+        $policy = new UserPolicy;
 
         $this->assertTrue($policy->viewAny($admin));
     }
@@ -22,7 +22,7 @@ class UserPolicyTest extends TestCase
     public function test_teacher_cannot_view_any_user(): void
     {
         $teacher = User::factory()->create(['role' => User::ROLE_TEACHER]);
-        $policy = new UserPolicy();
+        $policy = new UserPolicy;
 
         $this->assertFalse($policy->viewAny($teacher));
     }

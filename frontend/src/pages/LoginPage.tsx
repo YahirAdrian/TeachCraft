@@ -30,14 +30,8 @@ export function LoginPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
       <div className="w-full max-w-md bg-white p-8 rounded-lg shadow-md">
-        <h1 className="text-2xl font-bold text-gray-900 mb-6 text-center">
-          Log in to TeachCraft
-        </h1>
-        {error && (
-          <div className="mb-4 p-3 bg-red-50 text-red-700 rounded-md text-sm">
-            {error}
-          </div>
-        )}
+        <h1 className="text-2xl font-bold text-gray-900 mb-6 text-center">Log in to TeachCraft</h1>
+        {error && <div className="mb-4 p-3 bg-red-50 text-red-700 rounded-md text-sm">{error}</div>}
         <form onSubmit={handleSubmit}>
           <Input
             label="Email"

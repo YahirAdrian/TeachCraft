@@ -10,10 +10,7 @@ export function Input({ label, error, className = '', id, ...props }: InputProps
 
   return (
     <div className="mb-4">
-      <label
-        htmlFor={inputId}
-        className="block text-sm font-medium text-gray-700 mb-1"
-      >
+      <label htmlFor={inputId} className="block text-sm font-medium text-gray-700 mb-1">
         {label}
       </label>
       <input

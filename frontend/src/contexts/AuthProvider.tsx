@@ -1,32 +1,8 @@
-import {
-  createContext,
-  useCallback,
-  useEffect,
-  useState,
-} from 'react'
-import type { ReactNode } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { authService } from '../services/auth'
 import type { User } from '../types/auth'
-
-interface AuthContextValue {
-  user: User | null
-  isLoading: boolean
-  isAuthenticated: boolean
-  login: (email: string, password: string) => Promise<void>
-  register: (
-    name: string,
-    email: string,
-    password: string,
-    passwordConfirmation: string
-  ) => Promise<void>
-  logout: () => Promise<void>
-}
-
-export const AuthContext = createContext<AuthContextValue | undefined>(undefined)
-
-interface AuthProviderProps {
-  children: ReactNode
-}
+import { AuthContext } from './AuthContext'
+import type { AuthProviderProps } from './AuthContext'
 
 export function AuthProvider({ children }: AuthProviderProps) {
   const [user, setUser] = useState<User | null>(null)

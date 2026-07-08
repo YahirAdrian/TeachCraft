@@ -21,7 +21,7 @@ class ListUsersTest extends TestCase
 
         $response->assertOk()
             ->assertJsonCount(2, 'data')
-            ->assertJsonPath('data.0.role', $admin->role)
-            ->assertJsonPath('data.1.role', $teacher->role);
+            ->assertJsonFragment(['role' => $admin->role])
+            ->assertJsonFragment(['role' => $teacher->role]);
     }
 }

@@ -16,7 +16,7 @@ class LoginService
     /**
      * Attempt to authenticate a user and return them on success.
      *
-     * @param array<string, string> $credentials
+     * @param  array<string, string>  $credentials
      */
     public function login(array $credentials): ?User
     {

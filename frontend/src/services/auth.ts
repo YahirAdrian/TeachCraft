@@ -1,10 +1,5 @@
 import { api } from './api'
-import type {
-  AuthResponse,
-  LoginCredentials,
-  RegisterCredentials,
-  User,
-} from '../types/auth'
+import type { AuthResponse, LoginCredentials, RegisterCredentials, User } from '../types/auth'
 
 export const authService = {
   register: async (credentials: RegisterCredentials): Promise<AuthResponse> => {

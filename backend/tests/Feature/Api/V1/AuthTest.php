@@ -13,15 +13,18 @@ class AuthTest extends TestCase
 
     public function test_user_can_register(): void
     {
-        $response = $this->postJson('/api/v1/register', [
+        $response = $this->postJson('/api/v1/auth/register', [
             'name' => 'Jane Doe',
             'email' => 'jane@example.com',
-            'password' => 'password123',
-            'password_confirmation' => 'password123',
+            'password' => 'SecurePassword123',
+            'password_confirmation' => 'SecurePassword123',
         ]);
 
-        $response->assertStatus(201)
-            ->assertJsonStructure(['user', 'token']);
+        $response->assertCreated()
+            ->assertJsonStructure([
+                'data' => ['id', 'name', 'email', 'role', 'created_at', 'updated_at'],
+                'token',
+            ]);
 
         $this->assertDatabaseHas('users', ['email' => 'jane@example.com']);
     }
@@ -30,16 +33,16 @@ class AuthTest extends TestCase
     {
         $user = User::factory()->create([
             'email' => 'john@example.com',
-            'password' => Hash::make('password123'),
+            'password' => Hash::make('SecurePassword123'),
         ]);
 
-        $response = $this->postJson('/api/v1/login', [
+        $response = $this->postJson('/api/v1/auth/login', [
             'email' => 'john@example.com',
-            'password' => 'password123',
+            'password' => 'SecurePassword123',
         ]);
 
-        $response->assertStatus(200)
-            ->assertJsonStructure(['user', 'token']);
+        $response->assertOk()
+            ->assertJsonStructure(['data', 'token']);
     }
 
     public function test_authenticated_user_can_fetch_profile(): void
@@ -47,10 +50,10 @@ class AuthTest extends TestCase
         $user = User::factory()->create();
 
         $response = $this->actingAs($user, 'sanctum')
-            ->getJson('/api/v1/user');
+            ->getJson('/api/v1/auth/me');
 
-        $response->assertStatus(200)
-            ->assertJson(['id' => $user->id]);
+        $response->assertOk()
+            ->assertJsonPath('data.id', $user->id);
     }
 
     public function test_authenticated_user_can_logout(): void
@@ -59,9 +62,9 @@ class AuthTest extends TestCase
         $token = $user->createToken('test')->plainTextToken;
 
         $response = $this->withHeader('Authorization', 'Bearer '.$token)
-            ->postJson('/api/v1/logout');
+            ->postJson('/api/v1/auth/logout');
 
-        $response->assertStatus(200)
+        $response->assertOk()
             ->assertJson(['message' => 'Logged out successfully.']);
 
         $this->assertDatabaseCount('personal_access_tokens', 0);

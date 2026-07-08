@@ -31,8 +31,8 @@ export function RegisterPage() {
     } catch (err: unknown) {
       const message =
         err && typeof err === 'object' && 'response' in err
-          ? (err as { response?: { data?: { message?: string } } }).response?.data
-              ?.message || 'Registration failed. Please try again.'
+          ? (err as { response?: { data?: { message?: string } } }).response?.data?.message ||
+            'Registration failed. Please try again.'
           : 'Registration failed. Please try again.'
       setError(message)
     } finally {
@@ -43,14 +43,8 @@ export function RegisterPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
       <div className="w-full max-w-md bg-white p-8 rounded-lg shadow-md">
-        <h1 className="text-2xl font-bold text-gray-900 mb-6 text-center">
-          Create your account
-        </h1>
-        {error && (
-          <div className="mb-4 p-3 bg-red-50 text-red-700 rounded-md text-sm">
-            {error}
-          </div>
-        )}
+        <h1 className="text-2xl font-bold text-gray-900 mb-6 text-center">Create your account</h1>
+        {error && <div className="mb-4 p-3 bg-red-50 text-red-700 rounded-md text-sm">{error}</div>}
         <form onSubmit={handleSubmit}>
           <Input
             label="Name"
@@ -75,8 +69,8 @@ export function RegisterPage() {
             minLength={8}
           />
           <p className="text-xs text-gray-500 mb-4">
-            Password must be at least 8 characters and contain an uppercase
-            letter, a lowercase letter, and a number.
+            Password must be at least 8 characters and contain an uppercase letter, a lowercase
+            letter, and a number.
           </p>
           <Input
             label="Confirm Password"

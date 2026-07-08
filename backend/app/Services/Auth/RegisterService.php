@@ -16,7 +16,7 @@ class RegisterService
     /**
      * Register a new teacher account.
      *
-     * @param array<string, string> $data
+     * @param  array<string, string>  $data
      */
     public function register(array $data): User
     {

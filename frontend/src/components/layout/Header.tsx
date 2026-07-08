@@ -23,10 +23,7 @@ export function Header() {
                   Users
                 </a>
               )}
-              <button
-                onClick={logout}
-                className="text-gray-700 hover:text-indigo-600"
-              >
+              <button onClick={logout} className="text-gray-700 hover:text-indigo-600">
                 Log out
               </button>
             </>

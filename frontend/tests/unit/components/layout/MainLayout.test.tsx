@@ -1,14 +1,19 @@
 import { render, screen } from '@testing-library/react'
-import { AuthProvider } from '../../../../src/contexts/AuthContext'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import { AuthProvider } from '../../../../src/contexts/AuthProvider'
 import { MainLayout } from '../../../../src/components/layout/MainLayout'
 
 describe('MainLayout', () => {
-  it('renders header and footer', () => {
+  it('renders header, footer, and routed content', () => {
     render(
       <AuthProvider>
-        <MainLayout>
-          <div>Content</div>
-        </MainLayout>
+        <MemoryRouter initialEntries={['/']}>
+          <Routes>
+            <Route element={<MainLayout />}>
+              <Route path="/" element={<div>Content</div>} />
+            </Route>
+          </Routes>
+        </MemoryRouter>
       </AuthProvider>
     )
 

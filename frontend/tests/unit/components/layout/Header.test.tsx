@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'
-import { AuthProvider } from '../../../../src/contexts/AuthContext'
+import { AuthProvider } from '../../../../src/contexts/AuthProvider'
 import { Header } from '../../../../src/components/layout/Header'
 
 describe('Header', () => {

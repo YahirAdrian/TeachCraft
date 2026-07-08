@@ -1,11 +1,9 @@
 import { renderHook } from '@testing-library/react'
 import { ReactNode } from 'react'
-import { AuthProvider } from '../../../src/contexts/AuthContext'
+import { AuthProvider } from '../../../src/contexts/AuthProvider'
 import { useAuth } from '../../../src/hooks/useAuth'
 
-const wrapper = ({ children }: { children: ReactNode }) => (
-  <AuthProvider>{children}</AuthProvider>
-)
+const wrapper = ({ children }: { children: ReactNode }) => <AuthProvider>{children}</AuthProvider>
 
 describe('useAuth', () => {
   it('returns auth context value', async () => {
@@ -22,8 +20,6 @@ describe('useAuth', () => {
   })
 
   it('throws when used outside AuthProvider', () => {
-    expect(() => renderHook(() => useAuth())).toThrow(
-      'useAuth must be used within an AuthProvider'
-    )
+    expect(() => renderHook(() => useAuth())).toThrow('useAuth must be used within an AuthProvider')
   })
 })
