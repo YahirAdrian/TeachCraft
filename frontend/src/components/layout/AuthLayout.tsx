@@ -5,6 +5,10 @@ import type { ImportedAsset } from '../ui/Asset'
 import { TrustBadge } from '../ui/TrustBadge'
 import { Footer } from './Footer'
 
+
+import logo from '../../assets/logo/logo-primary.svg'
+import bgLogin from '../../assets/backgrounds/login-bg.png'
+
 export interface AuthLayoutProps {
   marketing?: {
     headline: string
@@ -25,7 +29,7 @@ export function AuthLayout({
     headline: 'Create personalized English worksheets with AI',
     highlightedText: 'with AI',
     subline: 'Find templates, customize activities with AI, and download print-ready materials.',
-    hero: '/backgrounds/login-bg.png',
+    hero: bgLogin,
   },
 }: AuthLayoutProps) {
   const splitHeadline = marketing.highlightedText && marketing.headline.endsWith(marketing.highlightedText)
@@ -42,12 +46,12 @@ export function AuthLayout({
           <div className="relative z-10">
             <Link to="/" className="inline-flex items-center gap-2 mb-8">
               <Asset
-                src="/logo/logo-color.svg"
+                src={logo}
                 alt="TeachCraft"
                 className="h-8 w-8"
                 fallbackLabel="TeachCraft"
-                width={32}
-                height={32}
+                width={64}
+                height={64}
               />
               <span className="text-xl font-bold">
                 <span className="text-sherwood-green-800">Teach</span>
@@ -67,20 +71,12 @@ export function AuthLayout({
               {marketing.subline}
             </p>
           </div>
-          <div className="relative z-10 my-8 max-w-md">
-            <Asset
-              src={marketing.hero}
-              alt="Worksheet preview"
-              className="w-full h-auto rounded-xl shadow-lg"
-              fallbackLabel="worksheet preview"
-            />
-          </div>
           <div className="relative z-10">
             <TrustBadge message={marketing.trustBadgeMessage} />
           </div>
-          <div className="absolute inset-0 opacity-30 pointer-events-none">
+          <div className="absolute inset-0 pointer-events-none">
             <Asset
-              src="/backgrounds/login-bg.png"
+              src={bgLogin}
               alt=""
               className="w-full h-full object-cover"
               fallbackLabel="auth background"

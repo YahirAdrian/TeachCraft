@@ -3,6 +3,9 @@ import type { ImportedAsset } from './Asset'
 import { Input } from './Input'
 import { Button } from './Button'
 
+import heroBackground from '../../assets/backgrounds/banner-bg.png'
+import searchIcon from '../../assets/icons/search.svg'
+
 export type HeroVariant = 'guest' | 'dashboard'
 
 export interface HeroProps {
@@ -32,7 +35,6 @@ const DEFAULT_SUBLINE =
  */
 export function Hero({
   variant = 'guest',
-  background = '/backgrounds/banner-bg.png',
   headline = DEFAULT_HEADLINE,
   highlightedText = 'in seconds',
   subline = DEFAULT_SUBLINE,
@@ -49,12 +51,12 @@ export function Hero({
 
   return (
     <section
-      className={`relative overflow-hidden rounded-2xl bg-sherwood-green-50 ${className}`}
+      className={`relative overflow-hidden rounded-2xl bg-sherwood-green-50 shadow-2xl shadow-inner ${className}`}
       data-testid="hero"
     >
-      <div className="absolute inset-0 opacity-50">
+      <div className="absolute inset-0 opacity-40 ">
         <Asset
-          src={background}
+          src={heroBackground}
           alt=""
           className="w-full h-full object-cover"
           fallbackLabel="hero"
@@ -66,7 +68,7 @@ export function Hero({
           {splitHeadline[1] && (
             <>
               {' '}
-              <span className="text-sherwood-green-600">{splitHeadline[1]}</span>
+              <span className="text-sherwood-green-600 font-extrabold text-shadow-lg text-shadow-sherwood-green-500/15">{splitHeadline[1]}</span>
             </>
           )}
         </h1>
@@ -77,32 +79,24 @@ export function Hero({
           <div className="flex-1">
             <Input
               type="search"
-              label="Search worksheets"
+              label=""
+              aria-label="Search worksheets"
               placeholder={searchPlaceholder}
               onChange={(e) => onSearch?.(e.target.value)}
-              className="mb-0"
+              className="mb-0 bg-white"
               trailingIcon={
-                <svg
+                <Asset
+                  src={searchIcon}
+                  alt="Search icon"
                   className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"
-                  />
-                </svg>
+                />
               }
             />
           </div>
           <Button
             size="lg"
             onClick={primaryAction.onClick}
-            className="md:self-start md:mt-7"
+            className="md:self-start"
             leadingIcon={
               <svg
                 className="w-5 h-5"

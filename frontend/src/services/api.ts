@@ -20,8 +20,10 @@ api.interceptors.response.use(
   (response) => response,
   (error: AxiosError) => {
     if (error.response?.status === 401) {
-      localStorage.removeItem('token')
-      window.location.href = '/login'
+      if (!error.config?.url?.includes('/auth/login')) {
+        localStorage.removeItem('token')
+        window.location.href = '/login'
+      }
     }
     if (error.response?.status === 403) {
       console.error('Access denied')

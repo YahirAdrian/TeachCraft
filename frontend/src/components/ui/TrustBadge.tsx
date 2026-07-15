@@ -1,6 +1,9 @@
 import { Asset } from './Asset'
 import type { ImportedAsset } from './Asset'
 
+
+import shieldIcon from '../../assets/icons/shield.svg'
+
 export interface TrustBadgeProps {
   message?: string
   icon?: ImportedAsset
@@ -15,7 +18,7 @@ const DEFAULT_MESSAGE = 'Trusted by thousands of teachers to save time and creat
  */
 export function TrustBadge({
   message = DEFAULT_MESSAGE,
-  icon = '/icons/icon-shield.svg',
+  icon = shieldIcon,
   className = '',
 }: TrustBadgeProps) {
   return (

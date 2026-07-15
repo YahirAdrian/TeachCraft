@@ -11,7 +11,7 @@ import { useAuth } from '../../hooks/useAuth'
  * `assets/mockup/home (logged in).png`.
  */
 export function DashboardLayout() {
-  const { user } = useAuth()
+  const { user, logout } = useAuth()
   const location = useLocation()
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -22,8 +22,8 @@ export function DashboardLayout() {
 
   return (
     <div className="min-h-screen flex bg-white" data-testid="dashboard-layout">
-      <div className="hidden lg:block">
-        <Sidebar user={sidebarUser} activeRoute={location.pathname} />
+      <div className="hidden lg:block w-64">
+        <Sidebar user={sidebarUser} activeRoute={location.pathname} onLogout={logout} />
       </div>
       {mobileOpen && (
         <div className="lg:hidden fixed inset-0 z-40">
@@ -38,6 +38,7 @@ export function DashboardLayout() {
               user={sidebarUser}
               activeRoute={location.pathname}
               onClose={() => setMobileOpen(false)}
+              onLogout={logout}
             />
           </div>
         </div>
