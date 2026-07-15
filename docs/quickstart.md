@@ -46,7 +46,7 @@ mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS teachcraft;"
 php artisan migrate --seed
 ```
 
-The seeder creates an initial administrator account:
+The seeder creates an initial administrator account as example (This user and password should be changed in production environments):
 
 - Email: `admin@teachcraft.local`
 - Password: `AdminPassword123`
